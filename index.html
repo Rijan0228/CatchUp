@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8f6">
+  <meta name="description" content="Catch up on missed classes in just 10 minutes.">
+  <title>CatchUp — Never Miss the Class</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="#" class="brand" aria-label="CatchUp home">
+      <span class="brand-icon">C</span>
+      <span>CatchUp</span>
+    </a>
+    <button id="switchClass" class="switch-btn hidden">
+      Switch Class
+    </button>
+  </header>
+
+  <main class="container">
+
+    <!-- JOIN SCREEN -->
+    <section id="joinScreen" class="join-screen">
+      <div class="eyebrow">YOUR CLASSROOM, RECONNECTED</div>
+      <h1>Missed a class?<br><span>Catch up.</span></h1>
+      <p class="intro">
+        Everything important from today's class, shared by your classmates.
+        Get back on track in 10 minutes.
+      </p>
+
+      <form id="joinForm" class="join-card">
+        <label for="classCode">Class code</label>
+        <input
+          id="classCode"
+          type="text"
+          placeholder="e.g. CS11"
+          maxlength="15"
+          required
+          autocomplete="off"
+        >
+
+        <label for="nickname">Your nickname <span>(optional)</span></label>
+        <input
+          id="nickname"
+          type="text"
+          placeholder="Classmate"
+          maxlength="25"
+          autocomplete="nickname"
+        >
+
+        <button class="primary-btn" type="submit">
+          Join classroom <span>→</span>
+        </button>
+      </form>
+
+      <p class="join-footnote">No account required. Just your class code.</p>
+    </section>
+
+    <!-- CLASS SCREEN -->
+    <section id="classScreen" class="hidden">
+
+      <div class="welcome-row">
+        <div>
+          <div class="eyebrow">YOUR CLASSROOM</div>
+          <h1>Good to have you back.</h1>
+          <p class="muted">Here's what happened while you were away.</p>
+        </div>
+      </div>
+
+      <div class="class-info">
+        <div>
+          <span class="info-label">ACTIVE CLASS</span>
+          <strong id="activeClass">CS11</strong>
+        </div>
+        <div class="date-info">
+          <span class="info-label">TODAY</span>
+          <strong id="todayDate"></strong>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">THE DAILY RECAP</div>
+          <h2>What you missed</h2>
+        </div>
+        <span id="noteCount" class="note-count">0 notes</span>
+      </div>
+
+      <!-- FILTERS -->
+      <nav class="filters" aria-label="Filter notes">
+        <button class="filter active" data-filter="All">All</button>
+        <button class="filter" data-filter="Homework">Homework</button>
+        <button class="filter" data-filter="Board Note">Board Note</button>
+        <button class="filter" data-filter="Test Tip">Test Tip</button>
+      </nav>
+
+      <!-- NOTES -->
+      <div id="notesList" class="notes-list" aria-live="polite">
+      </div>
+
+      <!-- ADD NOTE -->
+      <section class="add-section">
+        <div class="eyebrow">HELP YOUR CLASSMATES</div>
+        <h2>Share something important.</h2>
+        <p class="muted">
+          Remember something from class? Add it here.
+        </p>
+
+        <form id="noteForm" class="note-form">
+          <label for="noteType">Note type</label>
+          <select id="noteType">
+            <option value="Homework">Homework</option>
+            <option value="Board Note">Board Note</option>
+            <option value="Test Tip">Test Tip</option>
+          </select>
+
+          <label for="noteText">What should classmates know?</label>
+          <textarea
+            id="noteText"
+            maxlength="200"
+            rows="3"
+            placeholder="e.g. Complete exercise 4.2, questions 1–5..."
+            required
+          ></textarea>
+
+          <div class="form-bottom">
+            <span id="charCount">0 / 200</span>
+            <button type="submit" class="primary-btn post-btn">
+              Post note →
+            </button>
+          </div>
+        </form>
+
+        <p class="upload-note">
+          📎 Board photo uploads will be available once Firebase is connected.
+        </p>
+      </section>
+
+      <!-- QUICK CHECK -->
+      <section class="quick-section">
+        <details id="quickCheck">
+          <summary>
+            <span>
+              <span class="eyebrow">TEST YOUR MEMORY</span>
+              <strong>3-Question Quick Check</strong>
+              <small>Take a minute to review today's lesson.</small>
+            </span>
+            <span class="chevron">⌄</span>
+          </summary>
+
+          <div id="quizContainer" class="quiz-container"></div>
+        </details>
+      </section>
+
+    </section>
+
+    <footer>
+      <p>CatchUp prototype for Cosmo Hacks 2026</p>
+      <span>Uses local browser storage · Firebase sync coming next.</span>
+    </footer>
+
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
